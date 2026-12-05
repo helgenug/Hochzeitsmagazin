@@ -29,3 +29,7 @@ Alle übrigen 48 Seiten, `site.css`, `site.js`, `privacy.js`, die Daten unter `d
 ## Geprüft
 
 Startseite, `familie.html` und `anzeigenfolie.html` bei 390 und 1440 Pixel Breite in Chromium gerendert und angesehen. Keine Skriptfehler, kein seitliches Scrollen. Cookie-Hinweis öffnet und schließt, Menü öffnet und schließt. Nicht geprüft: Safari auf dem iPhone und die Bewegung als Film.
+
+## Korrektur am selben Tag
+
+Fehler: Nach dem Schließen des Cookie-Hinweises sprang die Seite durch alle Folien bis zum Fuß. Ursache: `privacy.js` setzt danach den Fokus auf den Knopf „Cookie-Einstellungen" im Fuß, der Browser scrollt dorthin, und das weiche Scrollen machte daraus eine Fahrt durch den ganzen Stapel. Behoben in `stapel.js` (Fokus ohne Scrollen) und `stapel.css` (kein weiches Scrollen, keine Scroll-Verankerung). Zusätzlich rechnet die Bewegung jetzt mit der echten Folienhöhe statt mit der Fensterhöhe, die sich am Handy mit der Adressleiste ändert. `privacy.js` ist unverändert.

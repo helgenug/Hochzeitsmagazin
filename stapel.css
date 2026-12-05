@@ -8,7 +8,7 @@
 --foil:linear-gradient(105deg,#8a6a22 0%,#d8b45a 14%,#fff3c2 27%,#c79a3c 41%,#8f6a22 54%,#e6c672 68%,#fff6cf 80%,#b98b31 92%,#8a6a22 100%);
 --foil-deep:linear-gradient(105deg,#6b4e14 0%,#a9812c 16%,#e0bd62 30%,#8f6a20 46%,#5f4510 60%,#b8902f 76%,#e6c46a 88%,#6b4e14 100%)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto;overflow-anchor:none}
 body{margin:0;background:var(--white);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid #fff3c2;outline-offset:3px}

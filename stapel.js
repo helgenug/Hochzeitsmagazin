@@ -5,7 +5,7 @@
   function frame(){
     tick=false;
     if(!covers.length){var k=document.querySelector('.cover.einzeln');document.body.classList.toggle('hell',!k||window.scrollY>k.offsetHeight-70);return;}
-    var vh=window.innerHeight, y=window.scrollY, active=0;
+    var vh=covers[0].offsetHeight||window.innerHeight, y=window.scrollY, active=0;
     covers.forEach(function(c,i){
       var start=i*vh, p=Math.max(0,Math.min(1,(y-start)/vh)), q=Math.max(0,Math.min(1,(y-start+vh)/vh));
       if(y>=start-vh*0.5) active=i;
@@ -24,6 +24,8 @@
   var ff=document.getElementById('frage-form');if(ff)ff.addEventListener('submit',function(e){e.preventDefault();window.location.href='faq.html';});
   var m=document.getElementById('menue-liste'),auf=document.getElementById('menue'),zu=document.getElementById('menue-zu');
   if(m&&auf&&zu){auf.addEventListener('click',function(){m.hidden=false;zu.focus();});zu.addEventListener('click',function(){m.hidden=true;auf.focus();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;auf.focus();}});}
+  /* privacy.js setzt nach dem Schließen den Fokus auf den Knopf im Fuß. Ohne preventScroll springt die Seite dorthin. */
+  [].forEach.call(document.querySelectorAll('[data-privacy-open]'),function(b){b.focus=function(){HTMLElement.prototype.focus.call(this,{preventScroll:true});};});
   var pb=document.getElementById('privacy-banner');
   if(pb){var sync=function(){document.body.classList.toggle('hinweis',!pb.hidden);};new MutationObserver(sync).observe(pb,{attributes:true,attributeFilter:['hidden']});sync();}
 })();
