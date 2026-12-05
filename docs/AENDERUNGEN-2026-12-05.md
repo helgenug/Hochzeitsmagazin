@@ -1,0 +1,31 @@
+# Änderungen am 5. Dezember 2026
+
+Neuer Stil „Titelstapel", von Holger am 5.12.2026 freigegeben („genau so können wir es bauen, bei diesem Style bleiben wir"). Gearbeitet im Zweig `claude/titelstapel`. Nichts davon ist live, übernommen wird erst nach Holgers GO.
+
+## Neu
+
+- `index.html`: Die Startseite ist ein Stapel aus sieben bildschirmfüllenden Titelseiten. Jede schiebt sich beim Scrollen über die vorige. Titel, Beschreibung, Canonical, Open-Graph-Angaben und die strukturierten Daten der bisherigen Startseite sind übernommen. Das Vorschaubild zeigt jetzt `assets/photos/stapel/ring.jpg`.
+- `familie.html`: Vorlage für Unterseiten. Oben die Folie, darunter der Inhalt auf Weiß, dazwischen eine Anzeigenfolie, am Ende das Feld für E-Mail und Hochzeitsdatum. Alle Texte sind als Platzhalter markiert. Für Suchmaschinen gesperrt (`noindex`).
+- `anzeigenfolie.html`: Vorlage für die Anzeigenfolie in drei Formaten: Website, Instagram-Story 9:16, Heftseite A5. Für Suchmaschinen gesperrt (`noindex`).
+- `stapel.css`, `stapel.js`: Gestaltung und Bewegung des neuen Stils. Die Seiten im neuen Stil laden `site.css` und `site.js` nicht. Die Regeln für den Cookie-Hinweis sind aus `site.css` übernommen, `privacy.js` läuft unverändert.
+- `assets/fonts/`: Playfair Display und Inter als eigene Dateien (beide SIL Open Font License), keine Anfrage an Google Fonts.
+- `assets/photos/stapel/`: acht Fotos von Martens & Martens aus dem Repo der Fotoseite, frei gewählt. Die Zuordnung zu Orten folgt zum Schluss.
+- `docs/WISSEN.md`: Wissensstand für künftige Chats.
+
+## Unverändert
+
+Alle übrigen 48 Seiten, `site.css`, `site.js`, `privacy.js`, die Daten unter `data/` und die Sitemap. Die neuen Vorlagen stehen nicht in der Sitemap.
+
+## Offen
+
+- Die Titelzeilen der Folien sind Vorschläge und führen vorerst auf bestehende Seiten (Planen, Fragen und Antworten, Orte, Messe, Partner werden).
+- Das Fragefeld führt vorerst auf `faq.html`. Eine Suche über die eigenen Antworten ist noch nicht gebaut.
+- Das Feld für die Checkliste verschickt noch nichts.
+- Die Partnerseite (Folie 06) ist ein Platzhalter mit eigenem Foto.
+- Die bestehenden Unterseiten tragen noch den bisherigen Stil. Die Umstellung folgt nach Abnahme der Vorlage.
+- Countdown zur HochzeitsMesse steht nicht mehr auf der Startseite, die Messe hat stattdessen die Folie 07.
+- Vor dem Livegang: Fotos den Orten zuordnen, Redaktionsplan und Texte freigeben.
+
+## Geprüft
+
+Startseite, `familie.html` und `anzeigenfolie.html` bei 390 und 1440 Pixel Breite in Chromium gerendert und angesehen. Keine Skriptfehler, kein seitliches Scrollen. Cookie-Hinweis öffnet und schließt, Menü öffnet und schließt. Nicht geprüft: Safari auf dem iPhone und die Bewegung als Film.

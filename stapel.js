@@ -1,0 +1,29 @@
+/* Titelstapel: Bewegung beim Scrollen, Menü, Fragefeld. Ohne Skript bleibt alles lesbar. */
+(function(){
+  var covers=[].slice.call(document.querySelectorAll('#stapel > .cover')), nr=document.getElementById('nr');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, tick=false;
+  function frame(){
+    tick=false;
+    if(!covers.length){var k=document.querySelector('.cover.einzeln');document.body.classList.toggle('hell',!k||window.scrollY>k.offsetHeight-70);return;}
+    var vh=window.innerHeight, y=window.scrollY, active=0;
+    covers.forEach(function(c,i){
+      var start=i*vh, p=Math.max(0,Math.min(1,(y-start)/vh)), q=Math.max(0,Math.min(1,(y-start+vh)/vh));
+      if(y>=start-vh*0.5) active=i;
+      if(reduce) return;
+      c.style.setProperty('--z',(1.04+p*0.14).toFixed(3));
+      c.style.setProperty('--ty',((1-q)*46).toFixed(1)+'px');
+      [].forEach.call(c.querySelectorAll('[data-foil]'),function(f){f.style.setProperty('--fx',(q*60+p*40).toFixed(1)+'%');});
+    });
+    if(nr)nr.textContent=covers[active].getAttribute('data-nr');
+    document.body.classList.toggle('hell',covers[active].getAttribute('data-ton')==='hell');
+    document.body.classList.toggle('erste',active===0);
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame);}},{passive:true});
+  window.addEventListener('resize',frame);
+  frame();
+  var ff=document.getElementById('frage-form');if(ff)ff.addEventListener('submit',function(e){e.preventDefault();window.location.href='faq.html';});
+  var m=document.getElementById('menue-liste'),auf=document.getElementById('menue'),zu=document.getElementById('menue-zu');
+  if(m&&auf&&zu){auf.addEventListener('click',function(){m.hidden=false;zu.focus();});zu.addEventListener('click',function(){m.hidden=true;auf.focus();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;auf.focus();}});}
+  var pb=document.getElementById('privacy-banner');
+  if(pb){var sync=function(){document.body.classList.toggle('hinweis',!pb.hidden);};new MutationObserver(sync).observe(pb,{attributes:true,attributeFilter:['hidden']});sync();}
+})();
