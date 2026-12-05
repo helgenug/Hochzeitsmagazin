@@ -33,3 +33,13 @@ Startseite, `familie.html` und `anzeigenfolie.html` bei 390 und 1440 Pixel Breit
 ## Korrektur am selben Tag
 
 Fehler: Nach dem Schließen des Cookie-Hinweises sprang die Seite durch alle Folien bis zum Fuß. Ursache: `privacy.js` setzt danach den Fokus auf den Knopf „Cookie-Einstellungen" im Fuß, der Browser scrollt dorthin, und das weiche Scrollen machte daraus eine Fahrt durch den ganzen Stapel. Behoben in `stapel.js` (Fokus ohne Scrollen) und `stapel.css` (kein weiches Scrollen, keine Scroll-Verankerung). Zusätzlich rechnet die Bewegung jetzt mit der echten Folienhöhe statt mit der Fensterhöhe, die sich am Handy mit der Adressleiste ändert. `privacy.js` ist unverändert.
+
+## Zweite Korrektur: Ruckeln und Blitzen beim Scrollen
+
+Gemessen mit gedrosseltem Rechner (Chromium, vierfach gebremst): vorher im Mittel 44 ms je Bild, 169 von 240 Bildern langsamer als 33 ms. Nachher 17 ms, 1 von 312. Ursachen und Änderungen in `stapel.css` und `stapel.js`:
+
+- Der weiche Schatten jeder Folie (60 Pixel Unschärfe über die ganze Breite) war die größte Bremse. Entfernt.
+- Der Schlagschatten hinter den großen Titeln (CSS-Filter). Entfernt.
+- Der Goldglanz der Titel wurde bei jedem Scrollschritt neu gezeichnet. Er läuft jetzt einmal, wenn eine Folie ankommt.
+- Die goldene Folie 07 und der Rand des Fragefelds liefen als Daueranimation über die ganze Fläche. Beide stehen jetzt still.
+- Das Skript setzt nur noch Werte, die sich geändert haben, und nur solche, die die Grafikkarte ohne Neuzeichnen verschiebt.
