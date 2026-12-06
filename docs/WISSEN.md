@@ -1,6 +1,6 @@
 # Wissensstand Hochzeitsmagazin Rostock
 
-Stand: 5. Dezember 2026. Diese Datei ist der Einstieg für jeden künftigen Chat zu diesem Projekt. Zuerst lesen, dann arbeiten.
+Stand: 6. Dezember 2026. Diese Datei ist der Einstieg für jeden künftigen Chat zu diesem Projekt. Zuerst lesen, dann arbeiten.
 
 ## 1. Auftrag und Rolle
 
