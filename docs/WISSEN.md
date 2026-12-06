@@ -64,6 +64,31 @@ Holger hat diesen Stil freigegeben: „Das ist eine sehr gute Idee, genau so kö
 - Alles Weitere liegt auf Unterseiten.
 - Vorgehen, das funktioniert hat: erst drei Auswahlfragen zu Anmutung, Gold und Wirkung, dann eine echte scrollbare Seite, vor der Übergabe selbst gerendert und angesehen.
 
+## 4b. Umsetzung im Repo (5. und 6. Dezember 2026)
+
+Stand: gebaut im Zweig `claude/titelstapel` von helgenug/Hochzeitsmagazin. Nichts davon ist live, `main` ist unberührt. Übernahme erst nach Holgers GO.
+
+- Vorschau (nur mit Holgers Vercel-Konto): https://hochzeitsmagazin-git-claude-titelstapel-helgenug-6244s-projects.vercel.app/
+- Zum Verschicken braucht es einen Freigabe-Link von Vercel. Er gilt 23 Stunden und wird auf Zuruf neu erzeugt. Den Schutz für Vorschauen dauerhaft abschalten nur auf ausdrückliches GO.
+- `index.html`: Startseite als Stapel aus sieben Folien. Titel, Beschreibung, Canonical, Open Graph und strukturierte Daten der alten Startseite übernommen.
+- `familie.html`: Vorlage für Unterseiten, Folie oben, Inhalt auf Weiß, Anzeigenfolie dazwischen, Feld für E-Mail und Hochzeitsdatum. Alle Texte Platzhalter. `noindex`.
+- `anzeigenfolie.html`: Anzeigenfolie in den Formaten Website, Instagram-Story 9:16, Heftseite A5. `noindex`.
+- `stapel.css`, `stapel.js`: eigener Stil, ohne `site.css` und `site.js`. `privacy.js` läuft unverändert mit.
+- Schriften liegen im Repo (`assets/fonts/`), Fotos unter `assets/photos/stapel/`, frei aus dem Portfolio gewählt. Zuordnung zu Orten ganz zum Schluss.
+- Protokoll der Änderungen: `docs/AENDERUNGEN-2026-12-05.md`.
+- Die übrigen 48 Seiten tragen noch den alten Stil.
+
+Was noch Platzhalter ist: alle Texte der Unterseite, die Partnerfolie, das Fragefeld (führt auf `faq.html`, keine Suche), das Feld für die Checkliste (verschickt nichts). Der Countdown zur Messe steht nicht mehr auf der Startseite.
+
+### Technische Lehren aus dem Bau
+
+- `privacy.js` setzt nach dem Schließen des Cookie-Hinweises den Fokus auf `.footer-bottom [data-privacy-open]`. Der Browser scrollt dorthin. Im Stapel fuhr die Seite dadurch durch alle Folien. Gelöst in `stapel.js`: Fokus mit `preventScroll`. Der Knopf im Fuß braucht die Klasse `footer-bottom`, sonst wirft `privacy.js` einen Fehler.
+- Kein `scroll-behavior: smooth` auf Seiten mit Stapel.
+- Bewegung nur über `transform`. Was beim Scrollen bremst und deshalb entfernt wurde: weicher `box-shadow` an bildschirmgroßen Folien, `filter: drop-shadow` an großen Titeln, `background-position` je Scrollschritt an Text mit Goldverlauf, Daueranimation von Verläufen auf großen Flächen.
+- Der Goldglanz der Titel läuft einmal beim Ankommen einer Folie, nicht mit dem Scrollen.
+- Folienhöhe aus dem Element lesen, nicht aus `window.innerHeight` (ändert sich am Handy mit der Adressleiste).
+- Messung: Chromium, vierfach gedrosselt, Mausrad. Vorher 44 ms je Bild, nachher 17 ms.
+
 ## 5. Fakten zum Magazin
 
 Quelle: Mediadaten 2026 von KWITT Medien & PR.
@@ -123,15 +148,26 @@ Vorschläge von Claude, von Holger und Katrin noch nicht freigegeben:
 - Ideen vorgeschlagen, die auf dem Handy nicht funktionieren.
 - Entwürfe ungeprüft übergeben.
 
+- Am 5.12. die Startseite mit zwei Fehlern übergeben, die Holger gefunden hat: Sprung durch alle Folien nach dem Cookie-Hinweis, danach Ruckeln und Blitzen beim Scrollen. Ursache der Lücke: nur Standbilder geprüft, nicht den Ablauf, den ein Besucher erlebt.
+- Die Wissensdatei nach dem Bau nicht von selbst erneuert, erst auf Holgers Nachfrage am 6.12.
+
 ## 10. Offene Punkte
 
 - Die tragende Idee für die neue Seite, aus dem Auftrag abgeleitet: Antworten geben, regional, auf dem Handy.
 - Liste der Bestandskunden im Print.
 - Ist im Heft 2027 eine Seite für die Eigenanzeige frei?
-- Fotos je Ort.
+- Fotos je Ort, Zuordnung ganz zum Schluss. Regel: Die Vorschau geht nicht live, solange eine Ortsseite ein Foto von einem anderen Ort zeigt.
 - Zahl der Eheschließungen in Rostock pro Jahr.
 - Grenze der Region.
 - Freigabe der Pakete durch Katrin.
+
+- Abnahme der Vorschau durch Holger. Geprüft ist nur Chromium, nicht Safari und kein echtes Handy.
+- Rückmeldung, ob Ruckeln und Blitzen weg sind. Sonst als Nächstes das Vergrößern der Fotos beim Scrollen herausnehmen.
+- Redaktionsplan und Texte der Antwortseiten, von Claude geschrieben, von Holger und Katrin freigegeben.
+- Umstellung der 48 bestehenden Seiten auf den neuen Stil nach Abnahme der Vorlage.
+- Funktion des Fragefelds (Suche über die eigenen Antworten) und Versand der Checkliste.
+- Preis der Anzeigenfolie. Vorschlag: wie eine Umschlagseite. Katrin entscheidet.
+- Druckdatei der Anzeigenseite (3 mm Beschnitt, CMYK) und Export der Story als Bild.
 
 ## 11. Arbeitsweise mit Holger
 
@@ -139,3 +175,5 @@ Vorschläge von Claude, von Holger und Katrin noch nicht freigegeben:
 - Rückfragen als Auswahlfragen zum Antippen.
 - Duzen. Keine Gendersprache, keine substantivierten Partizipien.
 - Links immer direkt anklickbar.
+- Vor jeder Übergabe den Ablauf prüfen, den ein Besucher erlebt: Seite öffnen, Cookie-Hinweis wegklicken, mit dem Mausrad hoch und runter, am Rechner und in Handybreite. Standbilder reichen nicht.
+- Diese Datei nach jedem Arbeitsschritt erneuern, ohne Nachfrage.
